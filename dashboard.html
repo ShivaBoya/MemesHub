@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MemeHub - Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  
+</head>
+
+  <!-- ✅ Navbar -->
+  <nav class="navbar">
+    <div class="logo"><a href="dashboard.html">MemeHub</a></div>
+    <div class="nav-toggle" id="menuIcon" onclick="toggleSidebar()">
+      <i class='bx bx-menu'></i>
+    </div>
+
+    <!-- ✅ All Links in ONE div -->
+    <div class="nav-links" id="navLinks">
+      <a href="dashboard.html" class="nav-btn">Home</a>
+      <a href="creatememe.html" class="nav-btn">Create Meme</a>
+      <a href="trending.html" class="nav-btn">Trending</a>
+      <a href="all.html" class="nav-btn">All</a>
+      <button id="logout-btn" class="nav-btn">Logout</button>
+    </div>
+  </nav>
+
+  <!-- ✅ Sidebar for mobile -->
+  <div class="sidebar" id="sidebarMenu">
+    <div class="close-btn" onclick="toggleSidebar()">&times;</div>
+    <nav>
+      <a href="dashboard.html">Home</a>
+      <a href="creatememe.html">Create Meme</a>
+      <a href="trending.html">Trending</a>
+      <a href="all.html">All</a>
+      <a href="#" id="sidebar-logout-btn" class="sidebar-logout-link">Logout</a>
+    </nav>
+  </div>
+
+  <!-- ✅ Hero Section -->
+  <header class="hero">
+    <div class="hero-left">
+      <h1>Create Memes. Get Famous.</h1>
+      <p>Unleash your creativity and let the internet decide your meme fate!</p>
+      <a href="creatememe.html" class="btn">Start Creating</a>
+      <div class="icon-row">
+        <a href="https://github.com/ShivaBoya"><i class='bx bxl-github'></i></a>
+        <a href="#"><i class='bx bxl-linkedin'></i></a>
+        <a href="#"><i class="bx bxl-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <h1><span class="filled">Meme</span><span class="outlined">Hub</span></h1>
+      <img src="https://pbs.twimg.com/profile_images/1658770907471683585/XMryZWMt_400x400.jpg" alt="Profile" />
+    </div>
+  </header>
+
+  <!-- ✅ Footer Social Links -->
+  <div class="footer-social">
+    <a href="#"><i class="fab fa-github"></i></a>
+    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#"><i class="fab fa-whatsapp"></i></a>
+  </div>
+
+  <!-- ✅ Scripts -->
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebarMenu');
+      sidebar.classList.toggle('open');
+    }
+
+    // Top navbar logout button
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      // Firebase sign-out logic goes here
+      window.location.href = 'index.html';
+    });
+
+    // Sidebar logout button
+    document.getElementById('sidebar-logout-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      // Firebase sign-out logic goes here
+      toggleSidebar();
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

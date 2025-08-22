@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trending Memes - MemeHub</title>
+  <link rel="stylesheet" href="css/trending.css" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <h1 id="logo">MemeHub</h1>
+    </div>
+    <div class="nav-toggle" id="menuIcon" onclick="toggleSidebar()">
+      <i class="bx bx-menu"></i>
+    </div>
+  </nav>
+
+  <div class="sidebar" id="sidebarMenu">
+    <div class="close-btn" onclick="toggleSidebar()">&times;</div>
+    <nav>
+      <a href="dashboard.html">Home</a>
+      <a href="creatememe.html">Create Meme</a>
+      <a href="trending.html" class="active">Trending</a>
+      <a href="all.html">All</a>
+      <a href="index.html" id="btn-logout">Logout</a>
+
+    </nav>
+  </div>
+
+  <main>
+    <h1>Trending Memes</h1>
+    <p>Check out the most popular memes trending right now on MemeHub.</p>
+
+    <section id="trending-memes">
+      <div class="meme-grid" id="trending-meme-grid"></div>
+    </section>
+  </main>
+
+  <script src="js/trending.js"></script>
+
+</body>
+</html>

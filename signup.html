@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MemeHub Sign Up</title>
+  <link rel="stylesheet" href="css/signup.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="robot">
+      <!-- Your robot SVG or shapes can go here -->
+      <div class="robot-head"></div>
+      <div class="robot-base"></div>
+    </div>
+
+    <h1 class="title">Welcome to MemeHub</h1>
+    <p class="subtitle">The Internet’s Playground for Memes</p>
+
+    <!-- Signup Modal Content -->
+    <div class="modal">
+      <h2 id="signupTitle" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <span 
+          class="home-symbol-inline" 
+          role="button" 
+          tabindex="0" 
+          aria-label="Go to home page" 
+          onclick="goToIndex()" 
+          onkeypress="if(event.key === 'Enter') goToIndex()"
+          >
+          🏠
+        </span>
+        Sign Up
+      </h2>
+
+      <input type="email" id="signup-email" placeholder="Email"  />
+      <input type="password" id="signup-password" placeholder="Password" />
+      
+
+      <button id="signup-btn" aria-live="polite">Sign Up</button>
+      <P>Already have account? <a href="./login.html">Login</a></P>
+
+      <p class="message" id="signup-message" aria-live="assertive" style="color: red;"></p>
+
+      
+    </div>
+  </div>
+
+  <script>
+    // function goToLogin() {
+    //   window.location.href = 'login.html';
+    // }
+
+    function goToIndex() {
+      window.location.href = 'index.html';
+    }
+
+    // window.onload = () => {
+    //   document.getElementById('signup-email').focus();
+    // };
+  </script>
+
+  <!-- Auth logic -->
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

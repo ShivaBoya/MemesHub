@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Meme - MemeHub</title>
+  <link rel="stylesheet" href="css/creatememe.css" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #121212;
+      color: #fff;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(0, 0, 0, 0.8);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-left h1 {
+      color: #72ff44;
+      margin: 0;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .nav-toggle {
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      display: none;
+      user-select: none;
+      z-index: 2100;
+    }
+
+    .sidebar {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #1a1a1a;
+      color: white;
+      padding: 2rem 1.5rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .sidebar.open {
+      display: flex;
+    }
+
+    .sidebar .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2.5rem;
+      cursor: pointer;
+    }
+
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .sidebar nav a {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+    }
+
+    .sidebar nav a.active,
+    .sidebar nav a:hover {
+      color: #72ff44;
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: block;
+      }
+    }
+    .meme-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.meme-card {
+  background: rgba(0,0,0,0.1);;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  width: 300px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.meme-card:hover {
+  transform: scale(1.02);
+}
+
+.meme-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+
+.meme-info {
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.meme-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.edit-btn,
+.delete-btn {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.edit-btn {
+  background-color: #f0ad4e;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #ec971f;
+}
+
+.delete-btn {
+  background-color: #d9534f;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #c9302c;
+}
+
+@media (max-width: 600px) {
+  .meme-card {
+    width: 90%;
+  }
+}
+/* Shared button styling */
+.styled-btn {
+  padding: 8px 12px;
+  margin: 5px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+/* Edit button (default look) */
+.edit-btn {
+  background-color: #3498db;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #2980b9;
+}
+
+/* Delete button (danger style) */
+.delete-btn {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <h1 onclick="window.location.href='dashboard.html'">MemeHub</h1>
+    </div>
+    <div class="nav-toggle" id="menuIcon" onclick="toggleSidebar()">
+      <i class="bx bx-menu"></i>
+    </div>
+  </nav>
+
+  <div class="sidebar" id="sidebarMenu">
+    <div class="close-btn" onclick="toggleSidebar()">&times;</div>
+    <nav>
+      <a href="dashboard.html">Home</a>
+      <a href="creatememe.html" class="active">Create Meme</a>
+      <a href="trending.html">Trending</a>
+      <a href="all.html">All Memes</a>
+      <a href="index.html" id="btn-logout">Logout</a>
+    </nav>
+  </div>
+
+  <main class="create-meme-main">
+    <h2>Create a New Meme</h2>
+    <form id="create-meme-form">
+      <label for="meme-image-url">Image URL or Upload:</label>
+      <input type="url" id="meme-image-url" placeholder="Enter image URL" required />
+
+      <label for="meme-top-text">Top Text:</label>
+      <input type="text" id="meme-top-text" placeholder="Top text" />
+
+      <label for="meme-bottom-text">Bottom Text:</label>
+      <input type="text" id="meme-bottom-text" placeholder="Bottom text" />
+
+      <label for="font-style">Font Style:</label>
+      <select id="font-style">
+        <option value="Impact">Impact</option>
+        <option value="Arial">Arial</option>
+        <option value="Comic Sans MS">Comic Sans MS</option>
+        <option value="Courier New">Courier New</option>
+      </select>
+
+      <label for="font-size">Font Size:</label>
+      <input type="number" id="font-size" min="12" max="72" value="32" />
+
+      <label for="font-color">Font Color:</label>
+      <input type="color" id="font-color" value="#ffffff" />
+
+      <label for="text-align">Text Alignment:</label>
+      <select id="text-align">
+        <option value="center">Center</option>
+        <option value="left">Left</option>
+        <option value="right">Right</option>
+      </select>
+
+      <div class="preview-container">
+        <h3>Live Preview</h3>
+        <canvas id="meme-preview" width="400" height="400"></canvas>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="ai-caption-btn">Get AI Caption</button>
+        <button type="submit" id="save-draft-btn">Save Draft</button>
+        <button type="submit" id="publish-btn">Publish Meme</button>
+      </div>
+    </form>
+    
+ 
+  </main>
+  <h2>Your Memes</h2>
+   <section id="draft-section"></section>
+  <section id="published-section"></section>
+<section id="published-section" class="meme-section">
+  <!-- JS will render meme cards here -->
+</section>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebarMenu');
+      sidebar.classList.toggle('open');
+    }
+  </script>
+
+  <script type="module" src="js/firebas-config.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/createmem.js"></script>
+</body>
+</html>

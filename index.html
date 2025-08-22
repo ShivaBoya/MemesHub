@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MemeHub Launch</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="robot">
+      <!-- Your robot SVG or shapes can go here -->
+      <div class="robot-head"></div>
+      <div class="robot-base"></div>
+    </div>
+
+    <h1 class="title">Welcome to MemeHub</h1>
+    <p class="subtitle">The Internet’s Playground for Memes</p>
+
+    <button class="start-btn" id="startBtn" aria-label="Open login modal">
+      <span>Start</span>
+      <div class="arrow">→</div>
+    </button>
+  </div>
+
+  <script>
+    document.getElementById('startBtn').addEventListener('click', () => {
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

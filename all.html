@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All Memes - MemeHub</title>
+  <link rel="stylesheet" href="css/all.css" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #121212;
+      color: #fff;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(0, 0, 0, 0.8);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-sizing: border-box;
+    }
+
+    .nav-left h1 {
+      color: #72ff44;
+      margin: 0;
+      font-size: 1.8rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .nav-toggle {
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      display: none;
+      user-select: none;
+      z-index: 2100;
+    }
+
+    .sidebar {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #1a1a1a;
+      color: white;
+      padding: 2rem 1.5rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .sidebar.open {
+      display: flex;
+    }
+
+    .sidebar .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2.5rem;
+      cursor: pointer;
+    }
+
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .sidebar nav a {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+    }
+
+    .sidebar nav a.active,
+    .sidebar nav a:hover {
+      color: #72ff44;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: 80px auto 2rem;
+    }
+
+    h1, h2 {
+      color: #72ff44;
+      margin-top: 0;
+    }
+
+    .category-nav {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-bottom: 2rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .category-nav div {
+      cursor: pointer;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      user-select: none;
+      color: #72ff44;
+    }
+    .category-nav div:hover {
+      border-bottom-color: #a2ff7c;
+    }
+
+   .meme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .meme-grid {
+    grid-template-columns: repeat(1, 1fr); /* Show 1 meme per row on mobile */
+  }
+}
+
+    .meme-card {
+      flex: 0 0 280px;
+      background-color: #1e1e1e;
+      border-radius: 12px;
+      overflow: hidden;
+      scroll-snap-align: start;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+    }
+
+    .meme-card img {
+      width: 100%;
+      display: block;
+    }
+
+    .meme-info {
+      padding: 10px 15px;
+      font-size: 14px;
+    }
+
+    .interactions {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 15px;
+      border-top: 1px solid #2a2a2a;
+      background-color: #141414;
+    }
+
+    .interaction-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #72ff44;
+    }
+
+    .interaction-item i {
+      font-size: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: block;
+      }
+      main {
+        padding: 1rem;
+        margin-top: 70px;
+      }
+      .category-nav {
+        gap: 1.5rem;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <h1 id="logo">MemeHub</h1>
+    </div>
+    <div class="nav-toggle" id="menuIcon" onclick="toggleSidebar()">
+      <i class="bx bx-menu"></i>
+    </div>
+  </nav>
+
+  <div class="sidebar" id="sidebarMenu">
+    <div class="close-btn" onclick="toggleSidebar()">&times;</div>
+    <nav>
+      <a href="dashboard.html">Home</a>
+      <a href="creatememe.html">Create Meme</a>
+      <a href="mymemes.html">My Memes</a>
+      <a href="trending.html">Trending</a>
+      <a href="all.html" class="active">All</a>
+      <a href="index.html" id="btn-logout">Logout</a>
+    </nav>
+  </div>
+
+  <main>
+    <h1>All Memes</h1>
+    <p>Explore all memes created by users on MemeHub.</p>
+
+    <div class="category-nav">
+      <div onclick="scrollToSection('funny-memes')">Funny Memes</div>
+      <div onclick="scrollToSection('political-memes')">Political Memes</div>
+      <div onclick="scrollToSection('social-memes')">Social Use Memes</div>
+    </div>
+
+    <section id="funny-memes">
+      <h2>Funny Memes</h2>
+      <div class="meme-grid" id="funny-meme-grid"></div>
+    </section>
+
+    <section id="political-memes">
+      <h2>Political Memes</h2>
+      <div class="meme-grid" id="political-meme-grid"></div>
+    </section>
+
+    <section id="social-memes">
+      <h2>Social Use Memes</h2>
+      <div class="meme-grid" id="social-meme-grid"></div>
+    </section>
+  </main>
+
+  <script src="js/all.js">
+    
+  </script>
+</body>
+</html>

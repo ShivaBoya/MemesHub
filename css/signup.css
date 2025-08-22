@@ -1,0 +1,130 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #121212;
+  color: #fff;
+  min-height: 100vh; /* full viewport height */
+  /* Remove overflow:hidden to allow scrolling on small screens */
+}
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  /* remove gap or flex-direction if unnecessary */
+  /* if you want to keep vertical stack for other elements, use flex-direction: column; and gap */
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.robot {
+  width: 120px;
+  height: 140px;
+  margin-bottom: 1rem;
+  /* Your robot styling here */
+}
+
+.title {
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #ccc;
+  margin: 0;
+}
+/* On modal */
+.modal {
+  background: #1e1e1e;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 320px;
+  max-width: 90vw;
+  animation: popupFade 0.4s ease-in-out;
+  position: relative;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+
+  /* Remove margin: 0 auto; because flexbox centers it */
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.modal h2 {
+  margin-top: 0;
+  color: #fff;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal input ,select{
+  display: block;
+  width: 100%;
+  margin: 10px 0 15px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.modal button {
+  padding: 12px;
+  width: 100%;
+  background-color: rgba(255, 0, 255, 0.8);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: background-color 0.3s ease;
+}
+
+.modal button:hover {
+  background-color: rgba(255, 0, 255, 1);
+}
+
+.toggle-link {
+  color: #61dafb;
+  cursor: pointer;
+  text-align: center;
+  display: block;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+.message {
+  color: #ff8080;
+  margin-top: 5px;
+  font-size: 0.9rem;
+  text-align: center;
+  min-height: 1.3em;
+  user-select: none;
+}
+
+@keyframes popupFade {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.home-symbol-inline {
+  font-size: 1.8rem;
+  cursor: pointer;
+  user-select: none;
+  color: #ff00ff;
+  transition: color 0.3s ease;
+}
+
+.home-symbol-inline:hover,
+.home-symbol-inline:focus {
+  color: #ff66ff;
+  outline: none;
+}
